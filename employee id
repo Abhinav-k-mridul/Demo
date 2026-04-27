@@ -1,0 +1,23 @@
+import java.util.UUID;
+
+public class UniqueIdGenerator {
+
+    private static final String PREFIX = "EMP-";
+
+    /**
+     * Generates a unique Employee ID based on a short UUID.
+     * Example output: EMP-f47ac10b
+     */
+    public static String generateUniqueId() {
+        // Generate a UUID, remove hyphens, and take the first 8 characters
+        String uuidString = UUID.randomUUID().toString().replace("-", "");
+        String shortUniqueStr = uuidString.substring(0, 8);
+        
+        return PREFIX + shortUniqueStr;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(generateUniqueId()); // Output: e.g., EMP-499435b5
+        System.out.println(generateUniqueId()); // Output: e.g., EMP-c41938ee
+    }
+}
